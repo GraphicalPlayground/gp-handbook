@@ -1,0 +1,69 @@
+---
+// 1. Import 'render' from astro:content
+import { getCollection, render } from 'astro:content';
+import BookLayout from '../layouts/BookLayout.astro';
+import GithubSlugger from 'github-slugger';
+
+import '../styles/global.css';
+
+const entries = await getCollection('source');
+entries.sort((a, b) => a.id.localeCompare(b.id));
+
+const renderedEntries = [];
+
+for (const entry of entries) {
+  // Reset slugger for each entry to ensure heading slugs match markdown ids
+  const slugger = new GithubSlugger();
+  const { Content, headings } = await render(entry);
+
+  const entrySlug = slugger.slug(entry.data.title || entry.id);
+
+  const entryHeadings = [];
+  if (entry.data.title) {
+    entryHeadings.push({ depth: 1, text: entry.data.title, slug: entrySlug });
+  }
+
+  entryHeadings.push(...headings.filter((h) => h.depth <= 3).map((h) => ({ ...h, slug: slugger.slug(h.text) })));
+
+  renderedEntries.push({
+    entry,
+    Content,
+    entrySlug,
+    headings: entryHeadings
+  });
+}
+
+const toc = renderedEntries.flatMap((re) => re.headings);
+---
+
+<BookLayout>
+  <!-- Frontmatter -->
+  <div class='page-break' style='page: frontmatter;'>
+    <h1 style='text-align: center; margin-top: 40vh; border: none; font-size: 40pt;'>Graphical Playground Handbook</h1>
+  </div>
+
+  <!-- TOC -->
+  <div class='page-break' id='toc'>
+    <h1>Table of Contents</h1>
+    <ul class='toc-list'>
+      {
+        toc.map((heading) => (
+          <li style={`margin-left: ${(heading.depth - 1) * 20}px`}>
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  {
+    renderedEntries.map(({ entry, Content, entrySlug }) => (
+      <div class='page-break'>
+        {/* The markdown renderer should add id attributes to headings automatically. If not, consider using rehype-slug or similar. */}
+        {entry.data.title && <h1 id={entrySlug}>{entry.data.title}</h1>}
+        <Content />
+      </div>
+    ))
+  }
+</BookLayout>

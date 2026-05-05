@@ -1,0 +1,115 @@
+---
+
+---
+
+<!doctype html>
+<html lang='en'>
+  <head>
+    <meta charset='UTF-8' />
+    <title>Technical Handbook</title>
+    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css' />
+
+    <script src='https://unpkg.com/pagedjs/dist/paged.polyfill.js'></script>
+
+    <style is:global>
+      /* Unreal Engine / GPU-Zen Design System */
+      :root {
+        --bg-color: #ffffff;
+        --text-color: #151515;
+        --accent-blue: #0055ff;
+        --code-bg: #0e1128;
+        --code-text: #e2e8f0;
+        --font-main: 'Inter', 'Segoe UI', sans-serif;
+        --font-code: 'Fira Code', 'Consolas', monospace;
+      }
+
+      body {
+        font-family: var(--font-main);
+        color: var(--text-color);
+        background: var(--bg-color);
+        line-height: 1.6;
+        font-size: 11pt;
+      }
+
+      /* --- Paged.js Print Rules --- */
+      @page {
+        size: A4;
+        margin: 25mm 20mm 25mm 20mm;
+
+        @bottom-center {
+          content: counter(page);
+          font-family: var(--font-main);
+          font-size: 9pt;
+          color: #666;
+        }
+      }
+
+      /* Frontmatter doesn't have page numbers */
+      @page frontmatter {
+        @bottom-center {
+          content: none;
+        }
+      }
+
+      .page-break {
+        break-before: page;
+      }
+
+      /* --- Typography & Elements --- */
+      h1 {
+        color: var(--accent-blue);
+        font-size: 24pt;
+        border-bottom: 2px solid var(--accent-blue);
+        padding-bottom: 5px;
+        break-after: avoid;
+      }
+
+      h2 {
+        font-size: 18pt;
+        break-after: avoid;
+      }
+
+      pre {
+        background-color: var(--code-bg);
+        color: var(--code-text);
+        padding: 15px;
+        border-radius: 4px;
+        font-family: var(--font-code);
+        font-size: 9.5pt;
+        white-space: pre-wrap;
+        break-inside: avoid;
+      }
+
+      /* --- Table of Contents CSS --- */
+      .toc-list {
+        list-style: none;
+        padding: 0;
+      }
+      .toc-list li {
+        margin-bottom: 8px;
+      }
+      .toc-list a {
+        text-decoration: none;
+        color: var(--text-color);
+        display: flex;
+        justify-content: space-between;
+      }
+      /* Paged.js generates page numbers dynamically here */
+      .toc-list a::after {
+        content: target-counter(attr(href), page);
+        margin-left: 10px;
+      }
+      .toc-list a::before {
+        content: '';
+        flex-grow: 1;
+        border-bottom: 1px dotted #ccc;
+        margin: 0 10px;
+        position: relative;
+        top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

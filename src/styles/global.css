@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Recursive Mono;
+  src: url(fonts/recursive-mono-regular.woff2) format("woff2")
+}
+
+@font-face {
+  font-family: Iosevka;
+  src: url(fonts/Iosevka-Regular.ttf) format("truetype")
+}
+
+pre {
+  color: #abb2bf;
+  background: #282c34;
+  border-radius: 12px;
+  margin-top: 0;
+  margin-bottom: .875rem;
+  padding: .875rem;
+  font-family: Iosevka, monospace;
+  font-size: 1em;
+  display: block;
+  overflow: auto;
+}
+
+pre code {
+  font: inherit;
+  float: left;
+  min-width: 100%;
+  padding: .875rem;
+  word-wrap: break-word;
+}
